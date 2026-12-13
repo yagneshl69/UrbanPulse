@@ -1,0 +1,60 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+credentials/
+service-account*.json
+*credentials*.json
+*.pem
+*.key
+
+# Local datasets
+data/raw/*
+data/processed/*
+data/rejected/*
+*.parquet
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+
+# Apache Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Apache Airflow
+airflow.db
+airflow.cfg
+airflow-webserver.pid
+webserver_config.py
+
+# dbt
+target/
+dbt_packages/
+profiles.yml
+
+# Terraform infrastructure
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
