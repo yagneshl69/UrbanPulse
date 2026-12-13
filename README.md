@@ -254,7 +254,31 @@ analytical warehouse.
 
 ### Live Demo
 
-Public dashboard deployment is pending.
+**[Launch UrbanPulse Live Dashboard](https://urbanpulse-69.streamlit.app)**
+
+The public dashboard is deployed on Streamlit Community Cloud
+and is accessible without authentication.
+
+Explore five interactive analytical sections:
+
+- Executive Overview
+- Demand Intelligence
+- Geographic Analytics
+- Financial Analytics
+- Data Quality & Operations
+
+The deployment uses a portable 4.26 MiB DuckDB analytical
+snapshot representing 20,332,093 processed NYC taxi records
+from January to June 2024.
+
+Features include interactive reporting filters, geographic
+rankings, financial analysis and downloadable CSV reports.
+
+The public application serves historical analytical results.
+It does not execute live ETL or accept arbitrary dataset uploads.
+
+For deployment details, see the
+[Public Demo Documentation](public_demo/README.md).
 
 ## Business Intelligence Findings
 
