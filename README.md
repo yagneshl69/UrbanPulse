@@ -1,221 +1,473 @@
 # UrbanPulse
 
-### Cloud-Native Data Engineering and Urban Mobility Intelligence Platform
+### End-to-End Data Engineering & Business Intelligence Platform
 
-## Overview
+UrbanPulse is an end-to-end data engineering and business intelligence
+platform that transforms millions of real-world urban mobility records
+into actionable insights through automated PySpark pipelines and robust
+data quality validation.
 
-UrbanPulse is an independent end-to-end data engineering
-project designed to ingest, process, validate and analyze
-large-scale urban transportation datasets.
+It integrates a dimensional DuckDB warehouse, advanced SQL analytics
+and dbt models to uncover mobility demand patterns, geographic trends
+and financial performance.
 
-The platform aims to transform raw transportation records
-into reliable analytical datasets through automated data
-pipelines, distributed processing and cloud data warehousing.
+An interactive Streamlit dashboard delivers dynamic reporting,
+business intelligence and pipeline monitoring, supported by automated
+testing and execution auditing.
 
-## Problem Statement
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-4.0.1-E25A1C?logo=apachespark&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-1.3.2-FFF000?logo=duckdb&logoColor=black)
+![dbt](https://img.shields.io/badge/dbt-Core-FF694B?logo=dbt&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-Analytics-336791)
+![Tests](https://img.shields.io/badge/Pytest-50%20Passed-success)
 
-Urban transportation systems generate large volumes of data.
-Processing this data efficiently, maintaining data quality
-and extracting actionable insights require scalable and
-reliable data infrastructure.
+---
 
-UrbanPulse addresses this problem through a modular,
-cloud-native data engineering architecture.
+## Project Overview
 
-## Project Objectives
+UrbanPulse processes NYC Taxi and Limousine Commission
+yellow taxi trip records from January through June 2024.
 
-- Automate real-world transportation data ingestion.
-- Implement Bronze, Silver and Gold data layers.
-- Process large datasets using Apache Spark.
-- Implement automated data quality validation.
-- Support incremental and idempotent data processing.
-- Build an analytical warehouse using Google BigQuery.
-- Orchestrate workflows using Apache Airflow.
-- Benchmark processing performance and query efficiency.
-- Develop interactive mobility intelligence dashboards.
-- Deploy a reproducible data pipeline on Google Cloud.
+The project demonstrates a reproducible analytical workflow
+covering data ingestion, transformation, quality validation,
+dimensional modelling, business intelligence and automated testing.
 
-## Proposed Architecture
+It was developed as an independent engineering portfolio project
+to demonstrate practical data engineering, analytics engineering,
+business analysis and software development skills.
 
-NYC TLC Public Dataset
-        |
-Python Data Ingestion
-        |
-Bronze Layer - Google Cloud Storage
-        |
-PySpark Transformation and Validation
-        |
-Silver Layer - Google Cloud Storage
-        |
-Gold Layer - BigQuery and dbt
-        |
-Looker Studio Analytics Dashboard
-
-Apache Airflow will orchestrate the pipeline.
-
-## Planned Technology Stack
-
-| Category | Technology |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Distributed Processing | Apache Spark, PySpark |
-| Workflow Orchestration | Apache Airflow |
-| Cloud Platform | Google Cloud Platform |
-| Data Lake | Google Cloud Storage |
-| Data Warehouse | Google BigQuery |
-| Data Transformation | SQL, dbt |
-| Storage Format | Apache Parquet |
-| Visualization | Looker Studio |
-| Testing | Pytest |
-| Containerization | Docker |
-| CI/CD | GitHub Actions |
-| Version Control | Git, GitHub |
-
-## Data Source
-
-New York City Taxi and Limousine Commission (NYC TLC)
-Trip Record Data.
-
-Official source:
-https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
-
-## Development Roadmap
-
-- [x] Environment verification
-- [x] Project initialization
-- [x] Modular directory structure
-- [x] Dependency management
-- [x] Git security configuration
-- [ ] Automated data ingestion
-- [ ] Exploratory data analysis
-- [ ] PySpark transformations
-- [ ] Data quality framework
-- [ ] Google Cloud Storage integration
-- [ ] BigQuery data warehouse
-- [ ] Apache Airflow orchestration
-- [ ] dbt data modeling
-- [ ] Performance benchmarking
-- [ ] Interactive analytics dashboard
-- [ ] Cloud deployment
-- [ ] Final documentation and release
-
-## Project Status
-
-Under active development.
-
-## Author
-
-Yagnesh L
-
-Computer Science and Business Systems
-BMS College of Engineering
-
-## Implemented Engineering Milestones
-
-- Automated monthly NYC TLC data ingestion.
-- SHA-256 checksum generation and Parquet metadata validation.
-- Existing-file detection for repeatable ingestion.
-- Exploratory data profiling using Pandas.
-- PySpark-based schema normalization and feature engineering.
-- 19 row-level data quality validation rules.
-- Monthly partitioned Silver and Quarantine datasets.
-- Record-count reconciliation and pipeline integrity auditing.
-- Repeatable monthly transformations.
-- 50 automated tests using Pytest.
-
-## Verified Pipeline Results
-
-Dataset: NYC Yellow Taxi Trip Records, January-February 2024.
+## Verified Project Results
 
 | Metric | Result |
 |---|---:|
-| Total raw records | 5,972,150 |
-| Valid records | 5,443,245 |
-| Warning records | 528,706 |
-| Silver records | 5,971,951 |
-| Quarantined records | 199 |
+| Raw records processed | 20,332,093 |
+| Accepted records | 20,330,993 |
+| Valid records | 17,666,110 |
+| Accepted with warnings | 2,664,883 |
+| Quarantined records | 1,100 |
+| Data acceptance rate | 99.9946% |
 | Unaccounted records | 0 |
-| Acceptance rate | 99.9967% |
-| Implemented quality rules | 19 |
-| Automated tests passed | 50/50 |
+| Reporting period | January-June 2024 |
+| Net recorded transaction amount | $557,781,115.71 |
+| Active pickup location IDs | 262 |
+| Data quality rules | 19 |
+| Dimensional tables | 4 |
+| Analytical marts | 8 |
+| dbt models | 5 |
+| Pytest regression tests passed | 50 |
+| dbt data tests passed | 20 |
+| Expanded dashboard scenarios passed | 10 |
+| Warehouse refresh runtime | 81.45 seconds |
 
-### Transformation Performance
+The acceptance rate measures compliance with project-defined
+validation rules, not overall data accuracy.
 
-| Dataset | Records | Execution Time |
-|---|---:|---:|
-| January 2024 | 2,964,624 | 70.02 seconds |
-| February 2024 | 3,007,526 | 73.25 seconds |
+The reported runtime measures the warehouse-only refresh,
+not the complete raw-to-dashboard ETL process.
 
-These measurements were obtained using PySpark 4.0.1
-in Google Cloud Shell with local[2] execution mode
-and a 2 GB Spark driver memory configuration.
+## System Architecture
 
-Results are environment-specific and do not represent
-distributed cluster performance.
+```mermaid
+flowchart TD
+    A[NYC TLC Public Data] --> B[Python Ingestion]
+    B --> C[Bronze Layer - Raw Parquet]
+    C --> D[PySpark Transformation]
+    D --> E[19 Data Quality Rules]
+    E --> F[Silver Layer - Accepted Parquet]
+    E --> G[Quarantine Layer]
+    F --> H[DuckDB Staging Views]
+    G --> H
+    R[Taxi Zone Reference Data] --> H
+    H --> I[Dimensional Data Warehouse]
+    I --> J[Eight Business Analytics Marts]
+    I --> K[dbt Analytics Models]
+    J --> L[Streamlit and Plotly Dashboard]
+    K --> L
+    M[Python Pipeline Orchestrator] -.-> B
+    M -.-> D
+    M -.-> H
+    M -.-> K
+    M --> N[Pipeline Execution Audit]
+    N --> L
+    O[Pytest and GitHub Actions] -.-> D
+    P[dbt Data Tests] -.-> K
+```
 
-## Local Execution
+## Technology Stack
 
-### Install dependencies
+| Layer | Technologies |
+|---|---|
+| Programming | Python 3.12 |
+| Data ingestion | Requests, PyArrow |
+| Data processing | Apache PySpark |
+| Data storage | Apache Parquet |
+| Analytical warehouse | DuckDB |
+| Data modelling | SQL, Star Schema |
+| Analytics engineering | dbt Core, dbt-duckdb |
+| Orchestration | Python |
+| Business intelligence | Streamlit, Plotly |
+| Testing | Pytest, dbt, Streamlit AppTest |
+| Continuous integration | GitHub Actions |
+| Version control | Git, GitHub |
+| Development environment | Google Cloud Shell, Linux |
 
-Requires Python 3.12 and Java 21 for the verified setup.
+## Data Engineering Pipeline
+
+### Bronze Layer
+
+- Automated monthly dataset ingestion.
+- HTTP retry configuration.
+- Parquet metadata validation.
+- SHA-256 checksum calculation.
+- Reuse of existing readable datasets.
+- Preservation of original source files.
+
+### Silver Layer
+
+- PySpark-based column normalization.
+- Temporal feature engineering.
+- Trip duration and speed calculations.
+- Fare-per-mile and tip percentage calculations.
+- Safe handling of division by zero.
+- Nineteen data quality validation rules.
+- Monthly partitioned Parquet storage.
+- Separate quarantine storage for rejected records.
+
+### Gold Layer
+
+- DuckDB analytical warehouse.
+- Dimensional data modelling.
+- Business-focused SQL transformations.
+- Eight analytical marts.
+- Five dbt models and twenty data tests.
+- Financial and record-level count reconciliation.
+
+## Dimensional Data Model
+
+The fact view represents one accepted source record.
+Pickup and dropoff locations share a role-playing
+location dimension.
+
+```mermaid
+erDiagram
+    DIM_DATE ||--o{ FACT_TRIPS : date_key
+    DIM_TIME ||--o{ FACT_TRIPS : hour_key
+    DIM_PAYMENT ||--o{ FACT_TRIPS : payment_type
+    DIM_LOCATION ||--o{ FACT_TRIPS : pickup_location_id
+    DIM_LOCATION ||--o{ FACT_TRIPS : dropoff_location_id
+
+    DIM_DATE {
+        int date_key PK
+        date full_date
+        int year
+        int month
+    }
+
+    DIM_TIME {
+        int hour_key PK
+        string time_period
+        boolean is_peak_hour
+    }
+
+    DIM_LOCATION {
+        int location_id PK
+        string borough
+        string zone_name
+        string location_category
+    }
+
+    DIM_PAYMENT {
+        int payment_type PK
+        string payment_description
+        string payment_category
+    }
+
+    FACT_TRIPS {
+        int date_key FK
+        int hour_key FK
+        int payment_type FK
+        int pickup_location_id FK
+        int dropoff_location_id FK
+        double trip_distance
+        double trip_duration_minutes
+        double total_amount
+        string quality_status
+    }
+```
+
+The source data does not provide a guaranteed unique trip
+identifier. The fact view therefore does not claim a
+unique trip-level primary key.
+
+## Business Analytics Marts
+
+| Mart | Business purpose |
+|---|---|
+| executive_kpis | Overall business performance |
+| monthly_performance | Monthly growth and transaction trends |
+| daily_trends | Daily mobility demand |
+| hourly_demand | Peak-hour and operating patterns |
+| zone_performance | Geographic demand analysis |
+| payment_analysis | Recorded payment distribution |
+| airport_analytics | Airport-related trip segments |
+| data_quality | Validation and reconciliation monitoring |
+
+## Interactive Dashboard
+
+UrbanPulse includes five analytical sections:
+
+1. Executive Overview
+2. Demand Intelligence
+3. Geographic Analytics
+4. Financial Analytics
+5. Data Quality and Operations
+
+The dashboard supports month selection, interactive
+visualizations, KPI reporting and CSV exports.
+
+### Dashboard Screenshots
+
+Actual dashboard outputs generated from the January-June 2024
+analytical warehouse.
+
+#### Executive Overview
+
+![Executive Overview](docs/screenshots/01_executive_overview.png)
+
+#### Demand Intelligence
+
+![Demand Intelligence](docs/screenshots/02_demand_intelligence.png)
+
+#### Geographic Analytics
+
+![Geographic Analytics](docs/screenshots/03_geographic_analytics.png)
+
+#### Financial Analytics
+
+![Financial Analytics](docs/screenshots/04_financial_analytics.png)
+
+#### Data Quality & Operations
+
+![Data Quality & Operations](docs/screenshots/05_data_quality_operations.png)
+
+### Live Demo
+
+Public dashboard deployment is pending.
+
+## Business Intelligence Findings
+
+- Q2 recorded 12.79% more accepted trip records than Q1.
+- Quarterly net recorded amounts increased by 17.31%.
+- May recorded the highest monthly trip volume.
+- Manhattan accounted for 89.06% of accepted pickup records.
+- Queens recorded an average transaction amount of $68.48.
+- The busiest recorded pickup hour was 18:00.
+- Airport-related records represented approximately 26.77%
+  of net recorded transaction amounts.
+- Warning rates increased substantially between January
+  and March, warranting further investigation.
+
+Read the complete
+[Business Intelligence Report](docs/business_insights.md)
+for findings, recommendations and analytical limitations.
+
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [Business Intelligence Report](docs/business_insights.md) | Business findings, KPIs and recommendations |
+| [Data Quality Framework](docs/data_quality_rules.md) | Validation rules, design decisions and reconciliation |
+
+## Repository Structure
+
+```text
+UrbanPulse/
+|-- .github/workflows/
+|   `-- ci.yml
+|-- analytics/
+|   |-- config/
+|   |-- models/
+|   `-- tests/
+|-- dashboards/
+|   `-- app.py
+|-- docs/
+|   `-- business_insights.md
+|-- sql/
+|   |-- core/
+|   |-- marts/
+|   |-- staging/
+|   `-- init_warehouse.sql
+|-- src/
+|   |-- ingestion/
+|   |-- processing/
+|   |-- quality/
+|   |-- warehouse/
+|   `-- run_pipeline.py
+|-- tests/
+|-- .gitignore
+|-- pytest.ini
+|-- requirements.txt
+`-- README.md
+```
+
+Raw datasets, generated Parquet partitions, warehouse
+database files, virtual environments and execution logs
+are excluded from version control.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12
+- Java 21
+- Git
+- Linux or a compatible development environment
+- Sufficient memory and storage for the selected datasets
+- Internet access for public dataset downloads
+
+The full six-month run was verified in Google Cloud Shell
+with 4 CPU cores and approximately 15 GiB of RAM.
+
+### 1. Install Dependencies
+
+From the repository root:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Download monthly datasets
+### 2. Run Automated Tests
 
 ```bash
-python -m src.ingestion.download_tlc --year 2024 --month 1
-python -m src.ingestion.download_tlc --year 2024 --month 2
+python -m pytest tests/ -v
 ```
 
-### Execute transformations
+### 3. Execute the Complete Pipeline
+
+For a smaller initial run:
 
 ```bash
-python -m src.processing.transform_trips --year 2024 --month 1
-python -m src.processing.transform_trips --year 2024 --month 2
+python -m src.run_pipeline \
+    --year 2024 \
+    --months 1
 ```
 
-### Audit pipeline integrity
+For the complete six-month dataset:
 
 ```bash
-python -m src.quality.audit_pipeline
+python -m src.run_pipeline \
+    --year 2024 \
+    --months 1 2 3 4 5 6
 ```
 
-### Execute automated tests
+The pipeline downloads public datasets, transforms source
+records, validates the outputs, builds the warehouse and
+executes dbt models and data tests.
+
+Warehouse construction includes all available processed
+partitions in the local project directories.
+
+### 4. Refresh the Warehouse
+
+After processing the required datasets:
 
 ```bash
-python -m pytest -v
+python -m src.run_pipeline \
+    --year 2024 \
+    --months 1 2 3 4 5 6 \
+    --warehouse-only
 ```
 
-## Data Quality Strategy
+### 5. Launch the Dashboard
 
-Records are classified into three categories:
+```bash
+python -m streamlit run dashboards/app.py
+```
 
-- VALID: No implemented validation rules violated.
-- WARNING: Potential anomalies requiring analytical caution.
-- REJECTED: Records violating project-defined rejection rules.
+Open the local Streamlit URL displayed in the terminal.
 
-Valid and warning records are retained in the Silver layer.
-Rejected records are preserved in the Quarantine layer
-with explicit rejection reasons.
+Google Cloud Shell web preview may require additional
+browser address and proxy configuration.
 
-Acceptance does not imply that every record is suitable
-for every business metric.
+## Testing and Reliability
 
-## Current Limitations
+### Pytest Regression Tests
 
-- Spark currently executes in single-machine local mode.
-- Duplicate reconciliation remains pending.
-- Official taxi zone reference validation remains pending.
-- Monthly overwrite is not transactional publication.
-- Automated tests do not represent complete code coverage.
-- Cloud storage, warehouse, orchestration and business
-  intelligence integrations are upcoming milestones.
+| Test category | Passed |
+|---|---:|
+| Data ingestion | 9 |
+| Data transformations | 9 |
+| Data quality validation | 32 |
+| Total | 50 |
 
-UrbanPulse is an independently developed educational
-data engineering and business intelligence project.
+### Integration Validation
+
+- Twenty dbt data tests passed.
+- Ten expanded dashboard scenarios passed.
+- Six monthly record reconciliations passed.
+- Financial reconciliation passed.
+- Fact-dimension relationship checks passed.
+- Zero unmatched pickup and dropoff location IDs.
+- Zero unaccounted source records.
+
+### Continuous Integration
+
+The GitHub Actions workflow is configured to install
+dependencies, validate Python syntax, execute regression
+tests and upload JUnit XML test reports.
+
+Full-dataset warehouse and dashboard integration tests
+are executed separately from the lightweight CI workflow.
+
+## Data Source
+
+NYC Taxi and Limousine Commission:
+
+https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+
+Dataset: Yellow Taxi Trip Records.
+
+Reporting period: January-June 2024.
+
+Taxi zone reference data is obtained from the TLC
+public reference dataset.
+
+Source data remains attributable to its original provider.
+
+## Project Limitations
+
+- PySpark currently runs in local execution mode.
+- The warehouse uses embedded DuckDB rather than
+  a managed cloud data warehouse.
+- The development environment is Google Cloud Shell,
+  not a persistent production deployment.
+- Data quality thresholds are project-defined.
+- Acceptance rate does not establish data accuracy.
+- Accepted records may contain non-critical warnings.
+- Exact duplicate removal is not implemented.
+- Payment code descriptions require source verification.
+- Recorded transaction amounts do not represent profit.
+- Six months of data cannot establish annual seasonality.
+- Monthly partition replacement is not transactional.
+- The pipeline is manually triggered rather than scheduled.
+- Business recommendations have not been field-tested.
+
+## Author
+
+**Yagnesh L**
+
+Computer Science and Business Systems
+BMS College of Engineering, Bengaluru
+
+Independent portfolio project focused on data engineering,
+analytics engineering and business intelligence.
+
+Developed with AI-assisted implementation guidance,
+hands-on execution, testing and iterative verification.
