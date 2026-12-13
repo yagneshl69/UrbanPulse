@@ -71,3 +71,6 @@ data/reference/*
 
 # Reproducible, non-secret dbt profile
 !analytics/config/profiles.yml
+
+# Verified aggregated public dashboard snapshot
+!public_demo/data/urbanpulse_snapshot.duckdb
