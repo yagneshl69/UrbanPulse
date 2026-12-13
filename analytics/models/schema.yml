@@ -1,0 +1,86 @@
+version: 2
+
+models:
+
+  - name: stg_fact_trips
+    description: >
+      Accepted NYC taxi source records.
+      One row represents one accepted source record.
+
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+
+      - name: pickup_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_locations')
+              field: location_id
+
+      - name: dropoff_location_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_locations')
+              field: location_id
+
+      - name: quality_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['VALID', 'WARNING']
+
+  - name: stg_locations
+    description: >
+      Standardized taxi zone reference dimension.
+
+    columns:
+      - name: location_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: borough_performance
+    description: >
+      Monthly pickup activity and recorded transaction
+      amounts grouped by borough and location category.
+
+    columns:
+      - name: source_month
+        data_tests:
+          - not_null
+
+      - name: borough
+        data_tests:
+          - not_null
+
+      - name: trip_records
+        data_tests:
+          - not_null
+
+  - name: demand_trends
+    description: >
+      Daily mobility activity with rolling averages
+      and previous-week comparisons.
+
+    columns:
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: monthly_scorecard
+    description: >
+      Monthly business performance and data quality KPIs.
+
+    columns:
+      - name: source_month
+        data_tests:
+          - unique
+          - not_null
+
+      - name: trip_records
+        data_tests:
+          - not_null

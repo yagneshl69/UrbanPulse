@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: core
+    schema: core
+    tables:
+      - name: fact_trips
+      - name: dim_date
+      - name: dim_location
+      - name: dim_payment
+      - name: dim_time
+
+  - name: business
+    schema: marts
+    tables:
+      - name: executive_kpis
+      - name: monthly_performance
+      - name: daily_trends
+      - name: hourly_demand
+      - name: zone_performance
+      - name: payment_analysis
+      - name: airport_analytics
+      - name: data_quality

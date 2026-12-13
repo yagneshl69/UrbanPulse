@@ -1,0 +1,9 @@
+urbanpulse:
+  target: dev
+
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('URBANPULSE_DB_PATH') }}"
+      schema: analytics
+      threads: 2

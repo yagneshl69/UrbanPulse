@@ -58,3 +58,16 @@ profiles.yml
 .idea/
 .DS_Store
 Thumbs.db
+
+# Analytical warehouse
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+data/warehouse/
+data/reference/*
+
+# dbt local metadata
+.user.yml
+
+# Reproducible, non-secret dbt profile
+!analytics/config/profiles.yml
