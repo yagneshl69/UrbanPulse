@@ -490,8 +490,3 @@ Source data remains attributable to its original provider.
 Computer Science and Business Systems
 BMS College of Engineering, Bengaluru
 
-Independent portfolio project focused on data engineering,
-analytics engineering and business intelligence.
-
-Developed with AI-assisted implementation guidance,
-hands-on execution, testing and iterative verification.
